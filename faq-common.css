@@ -1,4 +1,5 @@
 :root {
+    color-scheme: light;
     --primary: #243B66;
     --primary-soft: #EEF4FF;
     --accent: #B91C1C;
@@ -84,6 +85,7 @@ body::before {
     border: 1px solid var(--border);
     border-radius: 28px;
     box-shadow: var(--shadow);
+    -webkit-backdrop-filter: blur(14px);
     backdrop-filter: blur(14px);
 }
 
@@ -99,6 +101,10 @@ body::before {
 .lead {
     margin: 0 0 1.5rem;
     font-size: 1.04rem;
+}
+
+.email-img {
+    vertical-align: middle;
 }
 
 ol {
@@ -289,6 +295,7 @@ footer {
 
 /* === 深色模式 === */
 [data-theme="dark"] {
+    color-scheme: dark;
     --primary: #A8C4E0;
     --primary-soft: #1E2A3A;
     --accent: #E85D5D;
@@ -392,6 +399,7 @@ footer {
     border-radius: 50%;
     cursor: pointer;
     font-size: 1.2rem;
+    -webkit-backdrop-filter: blur(8px);
     backdrop-filter: blur(8px);
     transition: background 0.25s ease, transform 0.25s ease;
 }
