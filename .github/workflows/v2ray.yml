@@ -84,9 +84,10 @@ jobs:
                   return decoded
               return text
 
-          # 探测参数:并发数与单节点超时(秒)
+          # 探测参数:并发数、单节点超时(秒)与握手耗时上限(毫秒)
           PROBE_CONCURRENCY = 300
-          PROBE_TIMEOUT = 3
+          PROBE_TIMEOUT = 2
+          MAX_HANDSHAKE_MS = 1000
 
           def endpoint_of(node):
               # 取出 vless 链接里的 host:port,用于 TCP 连通性探测
@@ -118,7 +119,11 @@ jobs:
               async def run():
                   semaphore = asyncio.Semaphore(PROBE_CONCURRENCY)
                   results = await asyncio.gather(*(probe(h, p, semaphore) for h, p in endpoints))
-                  return {endpoint: elapsed for endpoint, elapsed in results if elapsed is not None}
+                  return {
+                      endpoint: elapsed
+                      for endpoint, elapsed in results
+                      if elapsed is not None and elapsed * 1000 <= MAX_HANDSHAKE_MS
+                  }
 
               return asyncio.run(run())
 
