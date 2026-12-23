@@ -213,6 +213,77 @@ body {
   font-weight: 700;
 }
 
+/* ===== 英文辅助文字（轻量双语展示） ===== */
+.section-en {
+  display: block;
+  margin-top: 0.3rem;
+  font-size: 0.5em;
+  font-weight: 500;
+  letter-spacing: 0.4px;
+  color: #6b7280;
+}
+
+.hero-en {
+  font-size: 1.35rem;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+  color: #6b7280;
+}
+
+.en-text {
+  font-size: 1.02rem;
+  line-height: 1.75;
+  color: #6b7280;
+  margin-bottom: 1.1rem;
+}
+
+.section-summary {
+  margin: 0 0 1rem;
+  padding: 0 0.25rem;
+}
+
+.card-title-en {
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #6b7280;
+  margin: -0.35rem 0 0.75rem;
+}
+
+.card-text-en {
+  font-size: 0.88rem;
+  line-height: 1.65;
+  color: #6b7280;
+  margin-bottom: 0;
+}
+
+.team-group-en {
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  opacity: 0.75;
+}
+
+.contact-callout h4 .contact-en {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #6b7280;
+}
+
+.contact-callout .contact-en-text {
+  max-width: 46rem;
+  margin: 0 auto 1rem;
+}
+
+.location-en {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.82rem;
+  color: #6b7280;
+}
+
 .intro-section .lead {
   line-height: 1.8;
   margin-bottom: 1.2rem;
