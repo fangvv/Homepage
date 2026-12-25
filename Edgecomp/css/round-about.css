@@ -135,13 +135,21 @@ body {
 }
 
 .card-img-top {
+  display: block;
   object-fit: cover;
   width: 100%;
-  height: 100%;
+  height: auto;
+  aspect-ratio: 7 / 4;
+}
+
+.portfolio-item .card-body {
+  display: flex;
+  flex-direction: column;
 }
 
 .research-slogan {
-  margin: 1.25rem 0 0;
+  margin: auto 0 0;
+  padding-top: 1.25rem;
   text-align: center;
 }
 
