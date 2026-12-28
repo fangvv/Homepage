@@ -4,13 +4,28 @@
  * Licensed under MIT (https://github.com/BlackrockDigital/startbootstrap-round-about/blob/master/LICENSE)
  */
 
-body {
-  padding-top: 54px;
+/* 为吸顶导航留出锚点跳转和键盘聚焦的空间 */
+html {
+  scroll-padding-top: 4.5rem;
 }
 
-@media (min-width: 992px) {
-  body {
-    padding-top: 56px;
+.skip-link:focus {
+  position: fixed;
+  top: 0.5rem;
+  left: 1rem;
+  z-index: 1030;
+  padding: 0.5rem 1rem;
+  background: #fff;
+}
+
+.navbar-brand {
+  font-size: 1.1rem;
+}
+
+@media (max-width: 991.98px) {
+  .navbar-collapse.show {
+    max-height: calc(100vh - 3.5rem);
+    overflow-y: auto;
   }
 }
 
@@ -162,10 +177,6 @@ body {
 }
 
 /* 联系区 */
-#contact {
-  scroll-margin-top: 4.5rem;
-}
-
 .contact-callout {
   padding: 2rem 2.25rem;
   border-radius: 16px;
@@ -186,7 +197,7 @@ body {
   min-width: 0;
 }
 
-.contact-callout h4 {
+#contact h2 {
   margin: 0 0 0.75rem;
   color: #2b55b0;
   font-size: 1.35rem;
@@ -194,14 +205,14 @@ body {
   line-height: 1.4;
 }
 
-.contact-callout h4 .icon-emoji {
+#contact h2 .icon-emoji {
   margin-right: 0.25rem;
   font-style: normal;
   font-size: 1.15em;
   vertical-align: -0.05em;
 }
 
-.contact-callout h4 .contact-en {
+#contact h2 .contact-en {
   display: block;
   margin-top: 0.35rem;
   font-size: 0.88rem;
@@ -312,14 +323,7 @@ a.contact-chip:focus-visible {
   color: #374151;
   font-size: 0.95rem;
   line-height: 1.5;
-}
-
-.contact-callout .contact-chip img {
-  display: block;
-  max-width: 100%;
-  height: auto;
-  vertical-align: middle;
-  mix-blend-mode: multiply;
+  overflow-wrap: anywhere;
 }
 
 .location-en {
@@ -340,7 +344,7 @@ a.contact-chip:focus-visible {
     gap: 1.25rem;
   }
 
-  .contact-callout h4 {
+  #contact h2 {
     font-size: 1.2rem;
   }
 }
@@ -540,7 +544,7 @@ a.contact-chip:focus-visible {
 }
 
 /* 名字样式 */
-#team .member h3 {
+#team .member-name {
   color: #2d3748;
   font-size: 1.4rem;
   font-weight: 600;
@@ -555,7 +559,7 @@ a.contact-chip:focus-visible {
 }
 
 /* 有链接的名字 */
-#team .member h3 a {
+#team .member-name a {
   display: block;
   color: #2d3748;
   font-weight: 600;
@@ -565,13 +569,13 @@ a.contact-chip:focus-visible {
   transition: color 0.3s ease, transform 0.3s ease;
 }
 
-#team .member h3 a:hover,
-#team .member:hover h3 {
+#team .member-name a:hover,
+#team .member:hover .member-name {
   transform: translateY(-2px);
 }
 
 /* 身份标签 - 完全统一 */
-#team .member h3 small {
+#team .member-name small {
   display: inline-block;
   font-size: 1.2rem;
   font-weight: 500;
@@ -588,7 +592,7 @@ a.contact-chip:focus-visible {
 }
 
 /* 统一hover效果（不动阴影：小徽标带模糊的阴影逐帧重绘得不偿失） */
-#team .member:hover h3 small {
+#team .member:hover .member-name small {
   transform: translateY(-1px);
   background-color: #fff;
   border-color: #cbd5e0;
@@ -598,12 +602,12 @@ a.contact-chip:focus-visible {
 /* 响应式设计 */
 @media (max-width: 991px) {
 
-  #team .member h3 a,
-  #team .member h3 {
+  #team .member-name a,
+  #team .member-name {
     font-size: 1.3rem;
   }
 
-  #team .member h3 small {
+  #team .member-name small {
     font-size: 0.75rem;
     padding: 0.25rem 0.9rem;
   }
@@ -632,11 +636,6 @@ a.contact-chip:focus-visible {
   --group-bg: #eef4ff;
 }
 
-/* 锚点跳转（导航团队 / 分区链接）时给固定导航栏留出空间，避免顶部内容被遮住 */
-#team,
-#team .team-group {
-  scroll-margin-top: 4.5rem;
-}
 
 #team .team-group-advisor {
   --group-color: #c0392b;

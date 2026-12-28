@@ -23,8 +23,16 @@
   <noscript>
     <!-- 无 JS 时折叠菜单无法展开，直接常显 -->
     <style>
-      .navbar-collapse {
-        display: block !important;
+      @media (max-width: 991.98px) {
+        .navbar {
+          position: static;
+        }
+        .navbar-toggler {
+          display: none;
+        }
+        .navbar-collapse {
+          display: block !important;
+        }
       }
     </style>
   </noscript>
@@ -32,17 +40,21 @@
 </head>
 
 <body>
+  <a class="skip-link sr-only sr-only-focusable" href="#main-content">跳到主要内容</a>
   <!-- Navigation -->
-  <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top" aria-label="主导航">
     <div class="container">
-      <a class="navbar-brand" href="index.html">Edge Computing & Edge Intelligence @ BJTU系统与网络实验室</a>
+      <a class="navbar-brand text-truncate" href="index.html"><span class="d-none d-md-inline d-lg-none d-xl-inline" lang="en">Edge Computing &amp; Edge Intelligence @ </span>BJTU系统与网络实验室</a>
       <button class="navbar-toggler" type="button" aria-controls="navbarResponsive" aria-expanded="false"
-        aria-label="Toggle navigation"> <span class="navbar-toggler-icon"></span> </button>
+        aria-label="切换导航"> <span class="navbar-toggler-icon"></span> </button>
       <div class="collapse navbar-collapse" id="navbarResponsive">
-        <ul class="navbar-nav ml-auto">
-          <li class="nav-item active"> <a class="nav-link" href="index.html">Home <span class="sr-only">(current)</span>
-            </a> </li>
+        <ul class="navbar-nav ml-auto" lang="en">
+          <li class="nav-item active"> <a class="nav-link" href="index.html" aria-current="page">Home</a> </li>
           <li class="nav-item"> <a class="nav-link" href="#research">Research</a> </li>
+          <li class="nav-item"> <a class="nav-link" href="#projects">Projects</a> </li>
+          <li class="nav-item"> <a class="nav-link" href="#platform">Platforms</a> </li>
+          <li class="nav-item"> <a class="nav-link" href="#products">Products</a> </li>
+          <li class="nav-item"> <a class="nav-link" href="#publications">Publications</a> </li>
           <li class="nav-item"> <a class="nav-link" href="#team">Team</a> </li>
           <li class="nav-item"> <a class="nav-link" href="#contact">Contact</a> </li>
         </ul>
@@ -57,7 +69,7 @@
 
 
   <!-- Page Content -->
-  <div class="container">
+  <main id="main-content" class="container" tabindex="-1">
     <header class="intro-section jumbotron my-4">
       <h1 class="display-3 mb-2">边缘计算与边缘智能</h1>
       <p class="hero-en mb-4" lang="en">Edge Computing &amp; Edge Intelligence</p>
@@ -82,21 +94,21 @@
     </header>
     <!-- Introduction Row -->
 
-    <section id="research">
+    <section id="research" aria-labelledby="problems-title research-title">
 
-      <h2 class="my-4">核心问题 <small class="section-en" lang="en">Core Problems</small></h2>
+      <h2 id="problems-title" class="my-4">核心问题 <small class="section-en" lang="en">Core Problems</small></h2>
       <div class="vision-container my-4">
-        <img width="1084" height="515" src="img/Vision.webp" class="img-fluid animated-vision" alt="Research Vision"
+        <img width="1084" height="515" src="img/Vision.webp" class="img-fluid animated-vision" alt="边缘智能模型的三个设计目标：准确、敏捷、适应性强"
           loading="lazy" decoding="async">
       </div>
 
       <div class="row">
         <div class="col-lg-12">
-          <h2 class="my-4">研究内容 <small class="section-en" lang="en">Research Areas</small></h2>
+          <h2 id="research-title" class="my-4">研究内容 <small class="section-en" lang="en">Research Areas</small></h2>
         </div>
         <div class="col-lg-4 col-sm-6 portfolio-item">
           <div class="card h-100">
-            <img width="700" height="400" class="card-img-top" src="img/1.jpg" alt="" loading="lazy" decoding="async" />
+            <img width="700" height="400" class="card-img-top" src="img/1.jpg" alt="终端设备通过边缘节点连接云端的分层计算架构" loading="lazy" decoding="async" />
             <div class="card-body">
               <h3 class="card-title h5">边缘计算资源的高效优化调度</h3>
               <p class="card-title-en" lang="en">Efficient Optimization and Scheduling of Edge Computing Resources</p>
@@ -108,7 +120,7 @@
         </div>
         <div class="col-lg-4 col-sm-6 portfolio-item">
           <div class="card h-100">
-            <img width="700" height="400" class="card-img-top" src="img/2.jpg" alt="" loading="lazy" decoding="async" />
+            <img width="700" height="400" class="card-img-top" src="img/2.jpg" alt="不同内存条件下的模型部署：云端用 ResNet，移动端用 MobileNet，微控制器用 MCUNet" loading="lazy" decoding="async" />
             <div class="card-body">
               <h3 class="card-title h5">边缘硬件上部署深度学习功能</h3>
               <p class="card-title-en" lang="en">Deploying Deep Learning on Edge Hardware</p>
@@ -120,7 +132,7 @@
         </div>
         <div class="col-lg-4 col-sm-6 portfolio-item">
           <div class="card h-100">
-            <img width="700" height="400" class="card-img-top" src="img/3.jpg" alt="" loading="lazy" decoding="async" />
+            <img width="700" height="400" class="card-img-top" src="img/3.jpg" alt="应用边缘计算的工业生产现场" loading="lazy" decoding="async" />
             <div class="card-body">
               <h3 class="card-title h5">智能边缘计算技术的行业应用</h3>
               <p class="card-title-en" lang="en">Intelligent Edge Computing for Industry Applications</p>
@@ -133,9 +145,9 @@
       </div>
     </section>
 
-    <section id="projects" class="content-section">
+    <section id="projects" class="content-section" aria-labelledby="projects-title">
       <div class="card">
-        <h2 class="card-header">承担项目：感谢对我们科研工作的资助 <small class="section-en" lang="en">Funded Projects</small></h2>
+        <h2 id="projects-title" class="card-header">承担项目：感谢对我们科研工作的资助 <small class="section-en" lang="en">Funded Projects</small></h2>
         <div class="card-body">
           <p class="en-text section-summary" lang="en">Over the years, our group has led and participated in 20+ funded projects, including the National Natural Science Foundation of China, Beijing Natural Science Foundation, industry–academia collaborations, and national key R&amp;D programs.</p>
           <ul class="list-group list-group-flush">
@@ -168,10 +180,10 @@
       </div>
     </section>
 
-    <section id="platform" class="content-section">
+    <section id="platform" class="content-section" aria-labelledby="platform-title">
       <div class="card">
-        <h2 class="card-header">科研平台：作真正可部署可运行的研究 <small class="section-en" lang="en">Research Platforms</small></h2>
-        <img width="1099" height="428" src="img/hardware.webp" class="img-fluid" loading="lazy" decoding="async">
+        <h2 id="platform-title" class="card-header">科研平台：作真正可部署可运行的研究 <small class="section-en" lang="en">Research Platforms</small></h2>
+        <img width="1099" height="428" src="img/hardware.webp" class="img-fluid" alt="实验室边缘智能开发板、无人车、无人机与深度学习平台" loading="lazy" decoding="async">
         <div class="card-body">
           <p class="en-text section-summary" lang="en">We believe in research that is truly deployable and runnable. Our testbed includes deep-learning servers, a wide range of edge AI modules and boards, autonomous vehicles and drones, and network simulation platforms.</p>
           <ul class="list-group list-group-flush">
@@ -199,11 +211,11 @@
       </div>
     </section>
 
-    <section id="products" class="content-section">
+    <section id="products" class="content-section" aria-labelledby="products-title">
       <div class="card">
-        <h2 class="card-header">技术输出与产品化：把论文写在祖国的大地上 <small class="section-en" lang="en">Technology Transfer &amp; Products</small></h2>
-        <img width="1033" height="925" src="img/product.webp" class="img-fluid" loading="lazy" decoding="async">
-        <img width="1033" height="221" src="img/product2.webp" class="img-fluid" loading="lazy" decoding="async">
+        <h2 id="products-title" class="card-header">技术输出与产品化：把论文写在祖国的大地上 <small class="section-en" lang="en">Technology Transfer &amp; Products</small></h2>
+        <img width="1033" height="925" src="img/product.webp" class="img-fluid" alt="边缘智能测量设备、工业现场监测大屏与数字孪生系统界面" loading="lazy" decoding="async">
+        <img width="1033" height="221" src="img/product2.webp" class="img-fluid" alt="高铁道岔螺栓伤损的自动探伤与大模型分析结果" loading="lazy" decoding="async">
         <div class="card-body">
           <p class="en-text section-summary" lang="en">Our research has been transferred into real products and deployed in industry — from high-precision positioning for logistics vehicles and intelligent inspection tools for railway infrastructure to digital twins for railway switches and shipbuilding, and AI-powered rail flaw detection systems.</p>
           <ul class="list-group list-group-flush">
@@ -217,9 +229,9 @@
       </div>
     </section>
 
-    <section id="publications" class="content-section">
+    <section id="publications" class="content-section" aria-labelledby="publications-title">
       <div class="card">
-        <h2 class="card-header">论文与获奖：当然我们也有写在纸上的研究成果 <small class="section-en" lang="en">Publications &amp; Awards</small></h2>
+        <h2 id="publications-title" class="card-header">论文与获奖：当然我们也有写在纸上的研究成果 <small class="section-en" lang="en">Publications &amp; Awards</small></h2>
         <div class="card-body">
           <ul class="list-group list-group-flush">
             <li class="list-group-item">轨道表观伤损智能识别关键技术及应用，中国铁道学会科学技术奖二等奖(贡献排名第3), 2020.</li>
@@ -295,7 +307,7 @@
               on Microcontroller Units</a>, Turkish Journal of Electrical Engineering and Computer Sciences, 2024.
               <details class="pub-abstract">
                 <summary>摘要 / Abstract</summary>
-                <p lang="en">Environmental sound classification (ESC) is one of the important research topics within the non-speech audio classification field. While deep neural networks (DNNs) have achieved significant advances in ESC recently, their high computational and memory demands render them highly unsuitable for direct deployment on resource-constrained Internet of Things (IoT) devices based on microcontroller units (MCUs). To address this challenge, we propose a novel DNN compression framework specifically designed for such devices. On the one hand, we leverage pruning techniques to significantly compress the large number of model parameters in DNNs. To reduce the accuracy loss that follows pruning, we propose a knowledge distillation scheme based on feature information from multiple intermediate layers. On the other hand, we design a two-stage quantization-aware knowledge distillation scheme to mitigate the accuracy degradation of mandatory quantization required by MCU hardware. We evaluate our framework on benchmark ESC datasets (UrbanSound8K, ESC-50) using the STM32F746ZG device. The experimental results demonstrate that our framework can achieve compression rates up to 97\% while maintaining competitive inference performance compared to the uncompressed baseline.</p>
+                <p lang="en">Environmental sound classification (ESC) is one of the important research topics within the non-speech audio classification field. While deep neural networks (DNNs) have achieved significant advances in ESC recently, their high computational and memory demands render them highly unsuitable for direct deployment on resource-constrained Internet of Things (IoT) devices based on microcontroller units (MCUs). To address this challenge, we propose a novel DNN compression framework specifically designed for such devices. On the one hand, we leverage pruning techniques to significantly compress the large number of model parameters in DNNs. To reduce the accuracy loss that follows pruning, we propose a knowledge distillation scheme based on feature information from multiple intermediate layers. On the other hand, we design a two-stage quantization-aware knowledge distillation scheme to mitigate the accuracy degradation of mandatory quantization required by MCU hardware. We evaluate our framework on benchmark ESC datasets (UrbanSound8K, ESC-50) using the STM32F746ZG device. The experimental results demonstrate that our framework can achieve compression rates up to 97% while maintaining competitive inference performance compared to the uncompressed baseline.</p>
               </details></li>
             <li class="list-group-item"><a href="https://dl.acm.org/doi/10.1145/3656041" target="_blank" rel="noopener noreferrer">EdgeCI: Distributed Workload Assignment and Model Partitioning for CNN Inference
               on Edge Clusters</a>, ACM Transactions on Internet Technology, 2024.
@@ -361,7 +373,7 @@
                 <summary>摘要 / Abstract</summary>
                 <p lang="zh-CN">随着万物互联时代的到来，具备目标检测能力的物联网设备数量呈爆炸式增长。基于此，网络边缘产生了海量的实时数据，具有低时延、低带宽成本和高安全性特点的边缘计算随之成为一种新兴的计算模式。传统的深度学习方法通常假定在模型训练前所有数据已完全具备，然而实际的边缘计算场景中大量的新数据及类别往往随时间逐渐产生和获得。为了在训练数据成批积累和更新的条件下在资源有限的边缘设备上高效率地完成目标检测任务，本文提出了基于多中间层知识蒸馏的增量学习方法（incremental learning method based on knowledge distillation of multiple intermediate layers,ILMIL）。首先，为了能够适当地保留原有数据中的知识，提出了包含多个网络中间层知识的蒸馏指标（multi-layer feature map RPN and RCN knowledge,MFRRK）。ILMIL将教师模型和学生模型的中间层特征的差异加入模型训练，相比于现有的基于知识蒸馏方法的增量学习，采用ILMIL方法训练的学生模型可以从教师模型的中间层学习到更多的旧类信息来缓解遗忘。其次，ILMIL利用MFRRK蒸馏知识完成现有模型的增量训练，避免训练使用多个独立模型带来的资源开销；为进一步降低模型复杂度以高效地在边缘设备上部署推理，可在知识蒸馏前进行剪枝操作来压缩现有模型。在不同场景和条件下的实验对比表明，本文方法可在有效降低模型计算和存储开销的前提下，缓解已有知识的灾难性遗忘现象，并维持可接受的推理精度。</p>
               </details></li>
-            <li class="list-group-item"><a href="http://jdxb.bjtu.edu.cn/CN/abstract/abstract3830.shtml" target="_blank" rel="noopener noreferrer">基于多智能体深度强化学习的车联网通信资源分配优化</a>, 北京交通大学学报, 2022.
+            <li class="list-group-item"><a href="https://jdxb.bjtu.edu.cn/CN/abstract/abstract3830.shtml" target="_blank" rel="noopener noreferrer">基于多智能体深度强化学习的车联网通信资源分配优化</a>, 北京交通大学学报, 2022.
               <details class="pub-abstract">
                 <summary>摘要 / Abstract</summary>
                 <p lang="zh-CN">无线网络的高速发展为车联网提供了更好的支持，但是如何为高速移动车辆提供更高质量的服务仍然是一个挑战.通过分析多个车对车（Vehicle-to-Vehicle， V2V）链路重用的车对基础设施（Vehicle-to-Infrastructure， V2I）链路占用的频谱，研究了基于连续动作空间的多智能体深度强化学习的车联网中的频谱共享问题.车辆高移动性带来的信道的快速变化为集中式管理网络资源带来了局限性，因此将资源共享建模为多智能体深度强化学习问题，提出一种基于分布式执行的多智能体深度确定性策略梯度（Multi-Agent Deep Deterministic Policy Gradient， MADDPG）算法.每个智能体与车联网环境进行交互并观察到自己的局部状态，均获得一个共同的奖励，通过汇总其他智能体的动作集中训练Critic网络，从而改善各个智能体选取的功率控制.通过设计奖励函数和训练机制，多智能体算法可以实现分布式资源分配，有效提高了V2I链路的总容量和V2V链路的传输速率.</p>
@@ -408,7 +420,7 @@
                 <summary>摘要 / Abstract</summary>
                 <p lang="en">Deep Neural Networks (DNN) have been widely used in a large number of application scenarios. However, DNN models are generally both computation-intensive and memory-intensive, thus difficult to be deployed on resource-constrained edge devices. Most previous studies focus on local model compression or remote cloud offloading, but overlook the potential benefits brought by distributed DNN execution on multiple edge devices. In this paper, we propose EdgeLD, a new framework for locally distributed execution of DNN-based inference tasks on a cluster of edge devices. In EdgeLD, DNN models' time cost will be firstly profiled in terms of computing capability and network bandwidth. Guided by profiling, an efficient model partition scheme is designed in EdgeLD to balance the assigned workload and the inference runtime among different edge devices. We also propose to employ layer fusion to reduce communication overheads on exchanging intermediate data among devices. Experiment results show that our proposed partition scheme saves up to 15.82% of inference time with regard to the conventional solution. Besides, applying layer fusion can speedup the DNN inference by 1.11-1.13X. When combined, EdgeLD can accelerate the original inference time by 1.77-3.57X on a cluster of 2-4 edge devices.</p>
               </details></li>
-            <li class="list-group-item"><a href="http://jeit.ie.ac.cn/article/doi/10.11999/JEIT190739" target="_blank" rel="noopener noreferrer">面向物联网隐私数据分析的分布式弹性网络回归学习算法</a>, 电子与信息学报, 2020.
+            <li class="list-group-item"><a href="https://jeit.ac.cn/article/doi/10.11999/JEIT190739" target="_blank" rel="noopener noreferrer">面向物联网隐私数据分析的分布式弹性网络回归学习算法</a>, 电子与信息学报, 2020.
               <details class="pub-abstract">
                 <summary>摘要 / Abstract</summary>
                 <p lang="zh-CN">为了解决基于集中式算法的传统物联网数据分析处理方式易引发网络带宽压力过大、延迟过高以及数据隐私安全等问题,该文针对弹性网络回归这一典型的线性回归模型,提出一种面向物联网(IoT)的分布式学习算法.该算法基于交替方向乘子法(ADMM),将弹性网络回归目标优化问题分解为多个能够由物联网节点利用本地数据进行独立求解的子问题.不同于传统的集中式算法,该算法并不要求物联网节点将隐私数据上传至服务器进行训练,而仅仅传递本地训练的中间参数,再由服务器进行简单整合,以这样的协作方式经过多轮迭代获得最终结果.基于两个典型数据集的实验结果表明:该算法能够在几十轮迭代内快速收敛到最优解.相比于由单个节点独立训练模型的本地化算法,该算法提高了模型结果的有效性和准确性;相比于集中式算法,该算法在确保计算准确性和可扩展性的同时,可有效地保护个体隐私数据的安全性.</p>
@@ -431,7 +443,7 @@
                 <summary>摘要 / Abstract</summary>
                 <p lang="en">Mobile edge computing (MEC) provides cloud-computing services for mobile devices to offload intensive computation tasks to the physically proximal MEC servers. In this paper, we consider a multiserver system where a single mobile device asks for computation offloading to multiple nearby servers. We formulate this offloading problem as the joint optimization of computation task assignment and CPU frequency scaling, in order to minimize a tradeoff between task execution time and mobile energy consumption. The resulting optimization problem is combinatorial in essence, and the optimal solution generally can only be obtained by exhaustive search with extremely high complexity. Leveraging the Markov approximation technique, we propose a light-weight algorithm that can provably converge to a bounded near-optimal solution. The simulation results show that the proposed algorithm is able to generate near-optimal solutions and outperform other benchmark algorithms.</p>
               </details></li>
-            <li class="list-group-item"><a href="http://www.techscience.com/cmc/v59n2/28084" target="_blank" rel="noopener noreferrer">A Distributed ADMM Approach for Collaborative Regression Learning in Edge
+            <li class="list-group-item"><a href="https://www.techscience.com/cmc/v59n2/28084" target="_blank" rel="noopener noreferrer">A Distributed ADMM Approach for Collaborative Regression Learning in Edge
               Computing</a>, Computers, Materials & Continua, 2019. <b>Best Paper Award</b>
               <details class="pub-abstract">
                 <summary>摘要 / Abstract</summary>
@@ -443,7 +455,7 @@
                 <summary>摘要 / Abstract</summary>
                 <p lang="en">As numerous new techniques for Android malware attacks have growingly emerged and evolved, Android malware identification is extremely crucial to prevent mobile applications from being hacked. Machine learning techniques have shown extraordinary capabilities in various fields. A common problem with existing research of malware traffic identification based on machine learning approaches is the need to design a set of features that accurately reflect network traffic characteristics. Obtaining a high accuracy for identifying Android malware traffic is also a challenging problem. This paper analyses the Android malware traffic and extract 15 features which is a combination of time-related network flow feature and packets feature. We then use three supervised machine learning methods to identify Android malware traffic. Experimental results show that the feature set we proposed can accurately characterize the traffic and all three classifiers achieve high accuracy.</p>
               </details></li>
-            <li class="list-group-item"><a href="http://zkxb.xjtu.edu.cn/oa/darticle.aspx?type=view&amp;id=201812018" target="_blank" rel="noopener noreferrer">移动边缘计算中分布式的设备发射功率优化算法</a>, 西安交通大学学报, 2018.
+            <li class="list-group-item"><a href="https://zkxb.xjtu.edu.cn/oa/darticle.aspx?type=view&amp;id=201812018" target="_blank" rel="noopener noreferrer">移动边缘计算中分布式的设备发射功率优化算法</a>, 西安交通大学学报, 2018.
               <details class="pub-abstract">
                 <summary>摘要 / Abstract</summary>
                 <p lang="zh-CN">针对大规模移动边缘计算网络架构中的用户设备计算卸载时所需的通信和计算资源难以协同优化的问题,提出了一种基于马尔可夫近似的分布式发射功率优化算法.基于香农定理和链路传输特性,将用户功率最小化策略建模成组合优化模型,通过Log-Sum-Exp函数将目标模型转化为最小权重配置的近似问题;针对该近似问题,提出了马尔可夫状态跳转的规则和分布式的设备自调节机制以实现高效求解.实验结果表明:与随机优化算法相比,该算法的系统用户设备发射总功率优化效果提升了78.5％,在给定场景下,穷举搜索最优解的计算复杂度可达410,而该算法仅需要迭代优化130次即可逼近最优解,能够有效减少通信和计算时延,确保发射功率的调整结果快速向最优目标收敛.</p>
@@ -460,12 +472,12 @@
                 <summary>摘要 / Abstract</summary>
                 <p lang="en">The recent emergence of mobile cloud computing has enabled mobile users to offload computing tasks from mobile devices to nearby cloudlets, so as to reduce energy consumption and improve application performance. In this paper, we consider the problem of maximizing the profit of the cloudlets' managing platform that receives computing requests from mobile users and fulfils these requests by leveraging computing service of participating cloudlets. However, it is very challenging to maximize the operating profit for such a managing platform, due to unpredictable arrival of user requests, dynamic participation of mobile cloudlets, and complexity in computing resource allocations. Based on the Lyapunov optimization technique combined with the technique of weight perturbation, we introduce a new stochastic control algorithm that makes online decisions on computing request admission and dispatching, computing service purchasing, and computing resource allocation. Different from traditional techniques, this algorithm does not require any statistical knowledge of relevant system dynamics, and is efficient for implementation in practice. Theoretical analysis and simulation results have demonstrated both the profit optimality and the system stability achieved by the proposed control algorithm.</p>
               </details></li>
-            <li class="list-group-item"><a href="http://kns.cnki.net/kcms/detail/detail.aspx?dbcode=CJFD&amp;filename=WJFZ201712040&amp;dbname=CJFDPREP&amp;uid=WEEvREcwSlJHSldRa1FhdXNXa0hHbmlhSU5tRDFjSDM0Um1TOWM3K08wdz0=$9A4hF_YAuvQ5obgVAqNKPCYcEjKensW4ggI8Fm4gTkoUKaID8j8gFw!!" target="_blank" rel="noopener noreferrer">基于蓝牙信标和微信的位置服务系统研究</a>, 计算机技术与发展, 2017.
+            <li class="list-group-item"><a href="https://www.cnki.com.cn/Article/CJFDTotal-WJFZ201712040.htm" target="_blank" rel="noopener noreferrer">基于蓝牙信标和微信的位置服务系统研究</a>, 计算机技术与发展, 2017.
               <details class="pub-abstract">
                 <summary>摘要 / Abstract</summary>
                 <p lang="zh-CN">随着人们对实时位置信息需求的不断增长,基于位置的服务因此得到快速发展.但由于GPS定位技术无法在室内环境下实现定位,因此现有的室外位置服务系统无法有效地应用在室内环境中.设计并实现了一种基于蓝牙信标和微信的新型位置服务系统.该系统使用蓝牙信标作为信号发射基站,将移动终端设备作为客户端,使用微信提供的摇一摇周边功能作为系统入口,通过调用微信公众平台提供的周边服务开发接口,动态监听客户端邻近基站发送的蓝牙信号,并从中解析出邻近基站的标识、信号强度等信息,并在此基础上实现客户端实时定位、周边信息推荐和动态导航等功能.经过真实环境测试,结果表明该系统在功能上达到了预期效果,易于部署和使用,并且可以在多种环境下正常提供服务,扩展了位置服务的应用范围.</p>
               </details></li>
-            <li class="list-group-item"><a href="http://www.sciencedirect.com/science/article/pii/S0140366415003448" target="_blank" rel="noopener noreferrer">Optimal Scheduling for Energy Harvesting Mobile Sensing Devices</a>, Computer
+            <li class="list-group-item"><a href="https://www.sciencedirect.com/science/article/pii/S0140366415003448" target="_blank" rel="noopener noreferrer">Optimal Scheduling for Energy Harvesting Mobile Sensing Devices</a>, Computer
               Communications, 2016.
               <details class="pub-abstract">
                 <summary>摘要 / Abstract</summary>
@@ -477,10 +489,10 @@
     </section>
 
     <!-- Team Members Row -->
-    <section id="team">
+    <section id="team" aria-labelledby="team-title">
       <div class="row">
         <div class="col-lg-12">
-          <h2 class="my-4">科研团队 <small class="section-en" lang="en">Our Team</small></h2>
+          <h2 id="team-title" class="my-4">科研团队 <small class="section-en" lang="en">Our Team</small></h2>
         </div>
       </div>
 
@@ -491,7 +503,7 @@
           <div class="col-lg-4 col-sm-6 text-center mb-4 member">
             <img width="200" height="200" class="rounded-circle img-fluid d-block mx-auto" src="img/fww.jpg" alt="方维维"
               loading="lazy" decoding="async" />
-            <h3><a href="https://faculty.bjtu.edu.cn/8530/">方维维</a> <small>教授</small> </h3>
+            <h4 class="member-name"><a href="https://faculty.bjtu.edu.cn/8530/">方维维</a> <small>教授</small></h4>
           </div>
         </div>
       </div>
@@ -503,27 +515,27 @@
           <div class="col-lg-4 col-sm-6 text-center mb-4 member">
             <img width="200" height="200" class="rounded-circle img-fluid d-block mx-auto" src="img/ql.jpg" alt="钱亮"
               loading="lazy" decoding="async" />
-            <h3>钱亮 <small>24级博士生</small> </h3>
+            <h4 class="member-name">钱亮 <small>24级博士生</small></h4>
           </div>
           <div class="col-lg-4 col-sm-6 text-center mb-4 member">
             <img width="200" height="200" class="rounded-circle img-fluid d-block mx-auto" src="img/lhy.jpg" alt="李昊远"
               loading="lazy" decoding="async" />
-            <h3>李昊远 <small>24级博士生</small> </h3>
+            <h4 class="member-name">李昊远 <small>24级博士生</small></h4>
           </div>
           <div class="col-lg-4 col-sm-6 text-center mb-4 member">
             <img width="200" height="200" class="rounded-circle img-fluid d-block mx-auto" src="img/lzj.jpg" alt="吕振杰"
               loading="lazy" decoding="async" />
-            <h3>吕振杰 <small>25级博士生</small> </h3>
+            <h4 class="member-name">吕振杰 <small>25级博士生</small></h4>
           </div>
           <div class="col-lg-4 col-sm-6 text-center mb-4 member">
             <img width="200" height="200" class="rounded-circle img-fluid d-block mx-auto" src="img/cs.png" alt="陈彡"
               loading="lazy" decoding="async" />
-            <h3>陈彡 <small>26级直博生</small> </h3>
+            <h4 class="member-name">陈彡 <small>26级直博生</small></h4>
           </div>
           <div class="col-lg-4 col-sm-6 text-center mb-4 member">
             <img width="200" height="200" class="rounded-circle img-fluid d-block mx-auto" src="img/yl.jpg" alt="岳靓"
               loading="lazy" decoding="async" />
-            <h3>岳靓 <small>27级博士生</small> </h3>
+            <h4 class="member-name">岳靓 <small>27级博士生</small></h4>
           </div>
         </div>
       </div>
@@ -535,47 +547,47 @@
           <div class="col-lg-4 col-sm-6 text-center mb-4 member">
             <img width="200" height="200" class="rounded-circle img-fluid d-block mx-auto" src="img/sfj.jpg" alt="施璠洁"
               loading="lazy" decoding="async" />
-            <h3>施璠洁 <small>24级硕士生</small> </h3>
+            <h4 class="member-name">施璠洁 <small>24级硕士生</small></h4>
           </div>
           <div class="col-lg-4 col-sm-6 text-center mb-4 member">
             <img width="200" height="200" class="rounded-circle img-fluid d-block mx-auto" src="img/chw.jpg" alt="蔡鸿蔚"
               loading="lazy" decoding="async" />
-            <h3>蔡鸿蔚 <small>24级硕士生</small> </h3>
+            <h4 class="member-name">蔡鸿蔚 <small>24级硕士生</small></h4>
           </div>
           <div class="col-lg-4 col-sm-6 text-center mb-4 member">
             <img width="200" height="200" class="rounded-circle img-fluid d-block mx-auto" src="img/tyhw.jpg" alt="谭宇红玮"
               loading="lazy" decoding="async" />
-            <h3>谭宇红玮 <small>24级硕士生</small> </h3>
+            <h4 class="member-name">谭宇红玮 <small>24级硕士生</small></h4>
           </div>
           <div class="col-lg-4 col-sm-6 text-center mb-4 member">
             <img width="200" height="200" class="rounded-circle img-fluid d-block mx-auto" src="img/zyj.png" alt="张勇杰"
               loading="lazy" decoding="async" />
-            <h3>张勇杰 <small>25级硕士生</small> </h3>
+            <h4 class="member-name">张勇杰 <small>25级硕士生</small></h4>
           </div>
           <div class="col-lg-4 col-sm-6 text-center mb-4 member">
             <img width="200" height="200" class="rounded-circle img-fluid d-block mx-auto" src="img/yzy.jpg" alt="尹志远"
               loading="lazy" decoding="async" />
-            <h3>尹志远 <small>25级硕士生</small> </h3>
+            <h4 class="member-name">尹志远 <small>25级硕士生</small></h4>
           </div>
           <div class="col-lg-4 col-sm-6 text-center mb-4 member">
             <img width="200" height="200" class="rounded-circle img-fluid d-block mx-auto" src="img/ycw.png" alt="余承武"
               loading="lazy" decoding="async" />
-            <h3>余承武 <small>26级硕士生</small> </h3>
+            <h4 class="member-name">余承武 <small>26级硕士生</small></h4>
           </div>
           <div class="col-lg-4 col-sm-6 text-center mb-4 member">
             <img width="200" height="200" class="rounded-circle img-fluid d-block mx-auto" src="img/hsy.jpg" alt="何书宇"
               loading="lazy" decoding="async" />
-            <h3>何书宇 <small>26级硕士生</small> </h3>
+            <h4 class="member-name">何书宇 <small>26级硕士生</small></h4>
           </div>
           <div class="col-lg-4 col-sm-6 text-center mb-4 member">
             <img width="200" height="200" class="rounded-circle img-fluid d-block mx-auto" src="img/tpf.jpg" alt="唐鹏飞"
               loading="lazy" decoding="async" />
-            <h3>唐鹏飞 <small>26级硕士生</small> </h3>
+            <h4 class="member-name">唐鹏飞 <small>26级硕士生</small></h4>
           </div>
           <div class="col-lg-4 col-sm-6 text-center mb-4 member">
             <img width="200" height="200" class="rounded-circle img-fluid d-block mx-auto" src="img/sm.jpg" alt="苏门"
               loading="lazy" decoding="async" />
-            <h3>苏门 <small>27级硕士生</small> </h3>
+            <h4 class="member-name">苏门 <small>27级硕士生</small></h4>
           </div>
         </div>
       </div>
@@ -587,22 +599,22 @@
           <div class="col-lg-4 col-sm-6 text-center mb-4 member">
             <img width="200" height="200" class="rounded-circle img-fluid d-block mx-auto" src="img/hyj.png" alt="郝一杰"
               loading="lazy" decoding="async" />
-            <h3>郝一杰 <small>25级非全</small> </h3>
+            <h4 class="member-name">郝一杰 <small>25级非全</small></h4>
           </div>
           <div class="col-lg-4 col-sm-6 text-center mb-4 member">
             <img width="200" height="200" class="rounded-circle img-fluid d-block mx-auto" src="img/fkx.jpg" alt="方珂欣"
               loading="lazy" decoding="async" />
-            <h3>方珂欣 <small>25级非全</small> </h3>
+            <h4 class="member-name">方珂欣 <small>25级非全</small></h4>
           </div>
           <div class="col-lg-4 col-sm-6 text-center mb-4 member">
             <img width="200" height="200" class="rounded-circle img-fluid d-block mx-auto" src="img/yqj.jpg" alt="尹庆佳"
               loading="lazy" decoding="async" />
-            <h3>尹庆佳 <small>26级非全</small> </h3>
+            <h4 class="member-name">尹庆佳 <small>26级非全</small></h4>
           </div>
           <div class="col-lg-4 col-sm-6 text-center mb-4 member">
             <img width="200" height="200" class="rounded-circle img-fluid d-block mx-auto" src="img/lrr.png" alt="李融荣"
               loading="lazy" decoding="async" />
-            <h3>李融荣 <small>26级非全</small> </h3>
+            <h4 class="member-name">李融荣 <small>26级非全</small></h4>
           </div>
         </div>
       </div>
@@ -614,27 +626,25 @@
           <div class="col-lg-4 col-sm-6 text-center mb-4 member">
             <img width="200" height="200" class="rounded-circle img-fluid d-block mx-auto" src="img/jbr.png" alt="井博冉"
               loading="lazy" decoding="async" />
-            <h3>井博冉 <small>24级计科拔尖班</small> </h3>
+            <h4 class="member-name">井博冉 <small>24级计科拔尖班</small></h4>
           </div>
           <div class="col-lg-4 col-sm-6 text-center mb-4 member">
             <img width="200" height="200" class="rounded-circle img-fluid d-block mx-auto" src="img/jt.jpg" alt="金添"
               loading="lazy" decoding="async" />
-            <h3>金添 <small>25级物联网专业</small> </h3>
+            <h4 class="member-name">金添 <small>25级物联网专业</small></h4>
           </div>
         </div>
       </div>
     </section>
-    <!-- /.container -->
 
-
-    <section id="contact">
+    <section id="contact" aria-labelledby="contact-title">
       <div class="contact-callout mt-5 mb-4 rounded">
         <div class="contact-main">
           <div class="contact-copy">
-            <h4>
+            <h2 id="contact-title">
               <span class="icon-emoji" aria-hidden="true">🤝</span> 期待与您携手，把智能推向边缘！
               <span class="contact-en" lang="en">Let's push intelligence to the edge — together!</span>
-            </h4>
+            </h2>
             <p class="contact-desc">
               无论您是产业专家、同行学者，还是热爱科研的学子，欢迎来信交流，也欢迎来实验室面对面聊聊。<strong>下一个改变，或许就从这次对话开始。</strong>
             </p>
@@ -643,11 +653,11 @@
             </p>
           </div>
           <div class="contact-info">
-            <a href="#" id="mailLink" class="contact-chip" aria-label="发送邮件">
+            <a href="mailto:fangvv@qq.com" class="contact-chip">
               <span class="contact-chip-icon" aria-hidden="true">📧</span>
               <span class="contact-chip-text">
                 <span class="contact-chip-label">Email · 邮箱</span>
-                <img src="../email2.png" alt="Email" width="137" height="22">
+                <span class="contact-chip-main">fangvv@qq.com</span>
               </span>
             </a>
             <div class="contact-chip">
@@ -662,8 +672,7 @@
         </div>
       </div>
     </section>
-  </div>
-
+  </main>
 
   <!-- Footer -->
   <footer class="py-5 bg-dark">
@@ -727,15 +736,6 @@
       }
     })();
 
-    // 邮件地址不直接写在 HTML 里，点击时再解码拼出 mailto
-    (function () {
-      var mail = document.getElementById("mailLink");
-      if (!mail) return;
-      mail.addEventListener("click", function (e) {
-        e.preventDefault();
-        location.href = "mailto:" + atob("ZmFuZ3Z2QHFxLmNvbQ==");
-      });
-    })();
   </script>
 
   <script type="text/javascript">
