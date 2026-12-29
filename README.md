@@ -1,5 +1,7 @@
 # 北京交通大学系统与网络实验室主页
 
+[![License: MITNC-1.1](https://img.shields.io/badge/License-MITNC--1.1-red.svg)](LICENSE)
+
 主要用来存放北京交通大学系统与网络实验室的主页。
 
 ## 仓库内容
