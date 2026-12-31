@@ -83,8 +83,8 @@
 
 ### 代表性论文（2026年）
 
-1. **EMM-CVT**: An Efficient Multi-Modal Vision Transformer for Compressed Video Action Recognition. *Pattern Recognition*, 2026. (SCI, CCF推荐期刊, 中科院一区)
-2. **Data Sinks**: Data Sinks Deployment for Backbone-Assisted Real-Time PD-NOMA Networks: Complexity Analysis and Algorithm. *Wireless Networks (WINET)*, 2026. (SCI, CCF推荐期刊)
+1. **EMM-CVT**: An Efficient Multi-Modal Vision Transformer for Compressed Video Action Recognition. *Pattern Recognition*, 2027. (SCI, CCF推荐期刊, 中科院一区)
+2. **Data Sinks**: Data Sinks Deployment for Backbone-Assisted Real-Time PD-NOMA Networks: Complexity Analysis and Algorithm. *Wireless Networks (WINET)*, 2027. (SCI, CCF推荐期刊)
 3. **EdgeATP**: An Adaptive Tensor Parallelism Framework for Scalable and Efficient Transformer Inference on Edge Clusters. *Journal of Systems Architecture*, 2026. (SCI, CCF-B, JCR一区)
 4. **HADRL**: Joint Service Caching and Computation Offloading in Mobile Edge Networks: A Hierarchical DRL Approach with Active Inference. *IEEE Internet of Things Journal*, 2026. (SCI, JCR一区)
 5. **Edge-STGNN**: Automated Spatial-Temporal Graph Neural Network Search for Skeleton-based Human Action Recognition on Edge Devices. *IEEE Internet of Things Journal*, 2026. (SCI, JCR一区)
